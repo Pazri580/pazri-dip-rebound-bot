@@ -25,7 +25,9 @@ const MOM_LOOKBACK = 12;
 const MOM_SLOTS = 2;
 const MOM_WEIGHT_BPS = 1500n;
 const EVAL_EVERY = 6;
-const SLIPPAGE = 300;
+// 250bp tolerance: hourly bars rarely gap more, and a tighter bound
+// refuses fills that would pay the modelled impact twice over.
+const SLIPPAGE = 250;
 
 const closes = new Map<string, number[]>();
 let nextEval = DIP_LOOKBACK;
